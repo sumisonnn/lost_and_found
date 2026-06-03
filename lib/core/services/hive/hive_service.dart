@@ -96,7 +96,7 @@ class HiveService {
   }
 
   // login
-  Future<AuthHiveModel?> loginUser(String email, String password) async {
+  Future<AuthHiveModel?> login(String email, String password) async {
     final auths = _authBox.values.where(
       (auth) => auth.email == email && auth.password == password,
     );

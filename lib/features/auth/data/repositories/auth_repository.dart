@@ -22,10 +22,8 @@ class AuthRepository implements IAuthRepository {
   Future<Either<Failure, AuthEntity>> getCurrentUser() async {
     try {
       final user = await _authDataSource.getCurrentUser();
-      if (user != null) {
-        final entity = user.toEntity();
-        return Right(entity);
-      }
+      final entity = user.toEntity();
+      return Right(entity);
       return Left(LocalDatabaseFailure(message: 'No user logged in'));
     } catch (e) {
       return Future.value(Left(LocalDatabaseFailure(message: e.toString())));
@@ -39,10 +37,8 @@ class AuthRepository implements IAuthRepository {
   ) async {
     try {
       final user = await _authDataSource.login(email, password);
-      if (user != null) {
-        final entity = user.toEntity();
-        return Right(entity);
-      }
+      final entity = user.toEntity();
+      return Right(entity);
       return Left(LocalDatabaseFailure(message: 'Invalid email or password'));
     } catch (e) {
       return Future.value(Left(LocalDatabaseFailure(message: e.toString())));

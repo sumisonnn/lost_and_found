@@ -3,7 +3,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 class StorageService {
   final SharedPreferences _prefs;
 
+
+
+//
   StorageService({required SharedPreferences prefs}) : _prefs = prefs;
+
+  //username :"sumison" => username :"sumison"
+  //age: 23
+  // isAdmin:true
+  // height: 5.9
+
+
+
 
   // String
   Future<bool> setString(String key, String value) =>
